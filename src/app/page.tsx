@@ -1,6 +1,5 @@
-import LinkCard from "@/components/LinkCard";
 import Profile from "@/components/Profile";
-import { GitHubIcon, LinkedInIcon, NaverIcon } from "@/components/icons";
+import LinkList from "@/components/LinkList";
 
 // 더미 데이터: 나중에 실제 내용으로 교체
 const profile = {
@@ -8,24 +7,6 @@ const profile = {
   bio: "AI 엔지니어 | 요즘 하네스 엔지니어링에 관심이 많아요",
   imageUrl: "/profile.jpeg",
 };
-
-const links = [
-  {
-    title: "GitHub",
-    url: "https://github.com",
-    icon: <GitHubIcon className="h-6 w-6" />,
-  },
-  {
-    title: "LinkedIn",
-    url: "https://linkedin.com",
-    icon: <LinkedInIcon className="h-6 w-6" />,
-  },
-  {
-    title: "Naver Blog",
-    url: "https://blog.naver.com",
-    icon: <NaverIcon className="h-6 w-6" />,
-  },
-];
 
 export default function Home() {
   return (
@@ -44,16 +25,7 @@ export default function Home() {
           bio={profile.bio}
           imageUrl={profile.imageUrl}
         />
-        <nav className="flex flex-col gap-4">
-          {links.map((link) => (
-            <LinkCard
-              key={link.title}
-              title={link.title}
-              url={link.url}
-              icon={link.icon}
-            />
-          ))}
-        </nav>
+        <LinkList />
       </div>
     </main>
   );
